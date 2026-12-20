@@ -24,10 +24,7 @@ Manage quick memos in console
 
 # Config
     Show config file                    memo [--config | -c]
-    Configure memos folder              memo [--config | -c] memos_folder
-    Configure memo extension            memo [--config | -c] memo_extension
-    Configure viewer                    memo [--config | -c] viewer
-    Configure editor                    memo [--config | -c] editor
+    Edit config file                    memo [--config | -c] edit
 EOF
 }
 
@@ -44,8 +41,6 @@ memo_source_config_file_or_set_up() {
     if [ -e "$config_file" ]; then
         source $config_file
     else
-        echo -e "Please follow those steps to install memo properly."
-
         install -d $(dirname $config_file)
 
         cat > $config_file <<OEF
@@ -55,10 +50,7 @@ viewer=cat
 editor=nano
 OEF
 
-        memo -c memos_folder
-        memo -c memo_extension
-        memo -c viewer
-        memo -c editor
+        memo -c edit
 
         cat <<EOF
 
@@ -114,29 +106,25 @@ EOF
     $viewer "$config_file"
 }
 
-memo_config_edit_memos_folder() {
+memo_config_edit() {
+    echo -e "Please follow those steps to configure memo properly."
+
     read -p "Memos folder (currently $memos_folder) : " -e -i $memos_folder new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#memos_folder=.*#memos_folder=$new_value#g" $config_file
         mkdir -p $memos_folder
     fi
-}
 
-memo_config_edit_memo_extension() {
     read -p "Memo extension (currently $memo_extension) : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $config_file
     fi
-}
 
-memo_config_edit_viewer() {
     read -p "Viewer (currently $viewer) : " -e -i $viewer new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#viewer=.*#viewer=$new_value#g" $config_file
     fi
-}
 
-memo_config_edit_editor() {
     read -p "Editor (currently $editor) : " -e -i $editor new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#editor=.*#editor=$new_value#g" $config_file
@@ -151,10 +139,7 @@ if [[ "$1" = "-"* ]]; then
     case "$1" in
         "-c" | "--config")
             case "$2" in
-                "memos_folder") memo_config_edit_memos_folder;;
-                "memo_extension") memo_config_edit_memo_extension;;
-                "viewer") memo_config_edit_viewer;;
-                "editor") memo_config_edit_editor;;
+                "edit") memo_config_edit;;
                 "") memo_config_show;;
                 *) memo_wrong_command;;
             esac
