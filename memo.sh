@@ -23,7 +23,6 @@ Manage quick memos in console
     Delete a MEMO                       memo [--delete | -d] MEMO
 
 # Config
-    Config file location : $config_file
     Show config file                    memo [--config | -c]
     Configure memos folder              memo [--config | -c] memos_folder
     Configure viewer                    memo [--config | -c] viewer
@@ -102,6 +101,11 @@ memo_delete_memo() {
 }
 
 memo_config_show() {
+    cat <<EOF
+# Location :
+$config_file
+# Content :
+EOF
     $viewer "$config_file"
 }
 
