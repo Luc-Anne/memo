@@ -25,6 +25,7 @@ Manage quick memos in console
 # Config
     Show config file                    memo [--config | -c]
     Configure memos folder              memo [--config | -c] memos_folder
+    Configure memo extension            memo [--config | -c] memo_extension
     Configure viewer                    memo [--config | -c] viewer
     Configure editor                    memo [--config | -c] editor
 EOF
@@ -49,11 +50,13 @@ memo_source_config_file_or_set_up() {
 
         cat > $config_file <<OEF
 memos_folder=~/memos
+memo_extension=txt
 viewer=cat
 editor=nano
 OEF
 
         memo -c memos_folder
+        memo -c memo_extension
         memo -c viewer
         memo -c editor
 
@@ -70,16 +73,18 @@ EOF
 
 memo_set_memo_and_memo_file() {
     memo=$1
-    memo_file="$memos_folder/$memo.txt"
+    memo_file="$memos_folder/$memo.$memo_extension"
 }
 
 memo_list_memos() {
-    for file in "$memos_folder"/*.txt;
+    for file in "$memos_folder/"*".$memo_extension";
     do
-        if [[ "$file" != "$memos_folder/*.txt" ]]; then
-            file=$(basename -s .txt "$file")
-            echo -e $file
+        if [[ "$file" == "$memos_folder/*.$memo_extension" ]]; then
+            echo -e "There is no memo"
+            break
         fi
+        file=$(basename -s .$memo_extension "$file")
+        echo -e $file
     done
 }
 
@@ -117,6 +122,13 @@ memo_config_edit_memos_folder() {
     fi
 }
 
+memo_config_edit_memo_extension() {
+    read -p "Memo extension (currently $memo_extension) : " -e -i $memo_extension new_value
+    if [ "$new_value" != "" ]; then
+        sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $config_file
+    fi
+}
+
 memo_config_edit_viewer() {
     read -p "Viewer (currently $viewer) : " -e -i $viewer new_value
     if [ "$new_value" != "" ]; then
@@ -140,6 +152,7 @@ if [[ "$1" = "-"* ]]; then
         "-c" | "--config")
             case "$2" in
                 "memos_folder") memo_config_edit_memos_folder;;
+                "memo_extension") memo_config_edit_memo_extension;;
                 "viewer") memo_config_edit_viewer;;
                 "editor") memo_config_edit_editor;;
                 "") memo_config_show;;
