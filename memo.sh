@@ -29,11 +29,7 @@ EOF
 }
 
 memo_wrong_command() {
-    cat << EOF
-Wrong command. Help is shown :
-
-EOF
-    memo_help
+    echo -e "Wrong command ('memo -h' to show help)"
     exit 1
 }
 
