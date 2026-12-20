@@ -103,7 +103,7 @@ memo_config_show() {
 $config_file
 # Content :
 EOF
-    $viewer "$config_file"
+    cat "$config_file"
 }
 
 memo_config_edit() {
