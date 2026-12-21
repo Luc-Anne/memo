@@ -10,7 +10,7 @@ memo_file=""
 ## Functions
 memo_help() {
     cat <<EOF
-memo v$version
+Memo v$version
 Manage quick memos in console
 
 # Help
@@ -47,12 +47,6 @@ editor=nano
 OEF
 
         memo -c edit
-
-        cat <<EOF
-
-memo successfully installed.
-
-EOF
 
         memo_help
         exit 0
@@ -125,6 +119,7 @@ memo_config_edit() {
     if [ "$new_value" != "" ]; then
         sed -i "s#editor=.*#editor=$new_value#g" $config_file
     fi
+    echo -e "Memo is successfully configured."
 }
 
 ## Configure
