@@ -7,6 +7,12 @@ config_file=~/.config/memo.config
 memo=""
 memo_file=""
 
+## Utils
+
+memo_convert_string_from_snakecase_to_capitalizecase() {
+    echo $1 | sed 's/_/ /' | sed 's/./\U&/'
+}
+
 ## Functions
 memo_help() {
     cat <<EOF
@@ -94,29 +100,33 @@ memo_delete_memo() {
 
 memo_config_show() {
     echo -e "Current configuration : \n"
-    cat "$config_file"
+    while IFS= read -r line; do
+        local name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
+        local value=${line#*=}
+        echo -e "$name : $value"
+    done < $config_file
 }
 
 memo_config_edit() {
-    echo -e "\nPlease follow those steps to configure memo properly :\n"
+    echo -e "\nYou can modify (or not) each value :\n"
 
-    read -p "Memos folder : " -e -i $memos_folder new_value
+    read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memos_folder@}) : " -e -i $memos_folder new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#memos_folder=.*#memos_folder=$new_value#g" $config_file
         mkdir -p $memos_folder
     fi
 
-    read -p "Memo extension : " -e -i $memo_extension new_value
+    read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memo_extension@}) : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $config_file
     fi
 
-    read -p "Viewer : " -e -i $viewer new_value
+    read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!viewer@}) : " -e -i $viewer new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#viewer=.*#viewer=$new_value#g" $config_file
     fi
 
-    read -p "Editor : " -e -i $editor new_value
+    read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!editor@}) : " -e -i $editor new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#editor=.*#editor=$new_value#g" $config_file
     fi
