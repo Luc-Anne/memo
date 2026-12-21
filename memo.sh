@@ -68,7 +68,7 @@ memo_list_memos() {
     for file in "$memos_folder/"*".$memo_extension";
     do
         if [[ "$file" == "$memos_folder/*.$memo_extension" ]]; then
-            echo -e "There is no memo"
+            echo -e "There is no memo ('memo -e MEMO' to create one)"
             break
         fi
         file=$(basename -s .$memo_extension "$file")
