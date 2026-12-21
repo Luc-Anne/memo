@@ -1,6 +1,6 @@
 #!/bin/bash
 
-version="1"
+version="2"
 
 config_file=~/.config/memo.config
 
