@@ -2,7 +2,7 @@
 
 version="1"
 
-config_file=~/.config/bin/memo.config
+config_file=~/.config/memo.config
 
 memo=""
 memo_file=""
