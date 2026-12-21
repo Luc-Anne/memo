@@ -10,21 +10,25 @@ memo_file=""
 ## Functions
 memo_help() {
     cat <<EOF
-Memo v$version
-Manage quick memos in console
-
-# Help
-    Show this help                      memo [--help | -h]
-
-# Usage
+Use cases :
     List all memos                      memo | memo [--list | -l]
     View a MEMO                         memo MEMO
     Create or edit a MEMO               memo [--edit | -e] MEMO
     Delete a MEMO                       memo [--delete | -d] MEMO
 
-# Config
-    Show config file                    memo [--config | -c]
-    Edit config file                    memo [--config | -c] edit
+Other :
+    Show this help                      memo [--help | -h]
+    Show informations about memo        memo --about
+    Show configuration and configure    memo [--configure | -c]
+EOF
+}
+
+memo_about() {
+    cat <<EOF
+Name : Memo
+Version : $version
+Description : Manage quick memos in console
+Config file location : $config_file
 EOF
 }
 
@@ -46,8 +50,9 @@ viewer=cat
 editor=nano
 OEF
 
-        memo -c edit
+        memo -c
 
+        echo -e "\nHelp is shown here :"
         memo_help
         exit 0
     fi
@@ -88,38 +93,34 @@ memo_delete_memo() {
 }
 
 memo_config_show() {
-    cat <<EOF
-# Location :
-$config_file
-# Content :
-EOF
+    echo -e "Current configuration : \n"
     cat "$config_file"
 }
 
 memo_config_edit() {
-    echo -e "Please follow those steps to configure memo properly."
+    echo -e "\nPlease follow those steps to configure memo properly :\n"
 
-    read -p "Memos folder (currently $memos_folder) : " -e -i $memos_folder new_value
+    read -p "Memos folder : " -e -i $memos_folder new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#memos_folder=.*#memos_folder=$new_value#g" $config_file
         mkdir -p $memos_folder
     fi
 
-    read -p "Memo extension (currently $memo_extension) : " -e -i $memo_extension new_value
+    read -p "Memo extension : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $config_file
     fi
 
-    read -p "Viewer (currently $viewer) : " -e -i $viewer new_value
+    read -p "Viewer : " -e -i $viewer new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#viewer=.*#viewer=$new_value#g" $config_file
     fi
 
-    read -p "Editor (currently $editor) : " -e -i $editor new_value
+    read -p "Editor : " -e -i $editor new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#editor=.*#editor=$new_value#g" $config_file
     fi
-    echo -e "Memo is successfully configured."
+    echo -e "\nMemo is successfully configured."
 }
 
 ## Configure
@@ -128,10 +129,14 @@ memo_source_config_file_or_set_up
 ## Routing
 if [[ "$1" = "-"* ]]; then
     case "$1" in
-        "-c" | "--config")
+        "--about")
+            memo_about
+            ;;
+        "-c" | "--configure")
             case "$2" in
-                "edit") memo_config_edit;;
-                "") memo_config_show;;
+                "")
+                    memo_config_show
+                    memo_config_edit;;
                 *) memo_wrong_command;;
             esac
             exit 0
