@@ -48,9 +48,13 @@ memo_config_set_up_default() {
     mkdir -p $config_folder
 
     cat > $config_file <<OEF
+# Where your memos are saved. Each memo is a file. (by default /home/freeroot/.config/memo/memos)
 memos_folder=$memos_folder_default
+# The file extension used to save memo and make it compatible with other apps than memo.
 memo_extension=txt
+# App to view a memo.
 viewer=cat
+# App to edit and save a memo.
 editor=nano
 OEF
 
@@ -109,9 +113,13 @@ memo_delete_memo() {
 memo_config_show() {
     echo -e "Current configuration : \n"
     while IFS= read -r line; do
-        local name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
-        local value=${line#*=}
-        echo -e "$name : $value"
+        if [[ ${line:0:1} == "#" ]]; then
+            echo -e $line
+        else
+            local name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
+            local value=${line#*=}
+            echo -e "$name : $value"
+        fi
     done < $config_file
 }
 
