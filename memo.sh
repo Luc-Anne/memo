@@ -15,7 +15,7 @@ memo_convert_string_from_snakecase_to_capitalizecase() {
 }
 
 ## Functions
-memo_help() {
+memo_usecase_help() {
     cat <<EOF
 Use cases :
     List all memos                      memo | memo [--list | -l]
@@ -30,7 +30,7 @@ Other :
 EOF
 }
 
-memo_about() {
+memo_usecase_about() {
     cat <<EOF
 Name : Memo
 Version : $version
@@ -44,7 +44,7 @@ memo_wrong_command() {
     exit 1
 }
 
-memo_config_set_up_default() {
+memo_config_init() {
     mkdir -p $config_folder
 
     cat > $config_file <<OEF
@@ -61,16 +61,16 @@ OEF
     mkdir -p $memos_folder_default
 }
 
-memo_source_config_file_or_set_up() {
+memo_load_config() {
     if [ -f "$config_file" ]; then
         source $config_file
     else
-        memo_config_set_up_default
+        memo_config_init
 
         memo -c
 
         echo -e "\nHelp is shown here :"
-        memo_help
+        memo_usecase_help
 
         exit 0
     fi
@@ -81,7 +81,7 @@ memo_set_memo_and_memo_file() {
     memo_file="$memos_folder/$memo.$memo_extension"
 }
 
-memo_list_memos() {
+memo_usecase_list_memos() {
     for file in "$memos_folder/"*".$memo_extension";
     do
         if [[ "$file" == "$memos_folder/*.$memo_extension" ]]; then
@@ -93,20 +93,20 @@ memo_list_memos() {
     done
 }
 
-memo_view_memo_else_list() {
+memo_usecase_view_memo_else_list() {
     if [ -e "$memo_file" ]; then
         $viewer "$memo_file"
     else
-        memo_list_memos
+        memo_usecase_list_memos
         echo -e "-> Memo $memo does not exist. List is shown above."
     fi
 }
 
-memo_edit_memo() {
+memo_usecase_edit_memo() {
     $editor "$memo_file"
 }
 
-memo_delete_memo() {
+memo_usecase_delete_memo() {
     rm -i "$memo_file"
 }
 
@@ -154,20 +154,21 @@ memo_config_edit() {
     echo -e "\nMemo is successfully configured."
 }
 
+memo_usecase_config() {
+    memo_config_show
+    memo_config_edit
+}
+
 ## Configure
-memo_source_config_file_or_set_up
+memo_load_config
 
 ## Routing
 if [[ "$1" = "-"* ]]; then
     case "$1" in
-        "--about")
-            memo_about
-            ;;
+        "--about") memo_usecase_about;;
         "-c" | "--configure")
             case "$2" in
-                "")
-                    memo_config_show
-                    memo_config_edit;;
+                "") memo_usecase_config;;
                 *) memo_wrong_command;;
             esac
             exit 0
@@ -177,17 +178,17 @@ if [[ "$1" = "-"* ]]; then
                 memo_wrong_command
             fi
             memo_set_memo_and_memo_file $2
-            memo_delete_memo
+            memo_usecase_delete_memo
             ;;
         "-e" | "--edit")
             if [[ -z $2 ]]; then
                 memo_wrong_command
             fi
             memo_set_memo_and_memo_file $2
-            memo_edit_memo
+            memo_usecase_edit_memo
             ;;
-        "-h" | --help) memo_help;;
-        "-l" | "--list") memo_list_memos;;
+        "-h" | --help) memo_usecase_help;;
+        "-l" | "--list") memo_usecase_list_memos;;
         *) memo_wrong_command;;
     esac
     exit 0
@@ -195,8 +196,8 @@ fi
 
 if [[ -n $1 ]]; then
     memo_set_memo_and_memo_file $1
-    memo_view_memo_else_list
+    memo_usecase_view_memo_else_list
     exit 0
 fi
 
-memo_list_memos
+memo_usecase_list_memos
