@@ -3,12 +3,12 @@
 version="2"
 
 config_file=~/.config/memo.config
+memos_folder_default=~/.config/memo/memos_folder_default
 
 memo=""
 memo_file=""
 
 ## Utils
-
 memo_convert_string_from_snakecase_to_capitalizecase() {
     echo $1 | sed 's/_/ /' | sed 's/./\U&/'
 }
@@ -47,10 +47,10 @@ memo_source_config_file_or_set_up() {
     if [ -e "$config_file" ]; then
         source $config_file
     else
-        install -d $(dirname $config_file)
+        mkdir -p ~/.config/memo
 
         cat > $config_file <<OEF
-memos_folder=~/memos
+memos_folder=$memos_folder_default
 memo_extension=txt
 viewer=cat
 editor=nano
