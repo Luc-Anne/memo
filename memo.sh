@@ -2,8 +2,9 @@
 
 version="2"
 
-config_file=~/.config/memo.config
-memos_folder_default=~/.config/memo/memos_folder_default
+config_folder=~/.config/memo
+config_file=$config_folder/memo.config
+memos_folder_default=$config_folder/memos_folder_default
 
 memo=""
 memo_file=""
@@ -47,7 +48,7 @@ memo_source_config_file_or_set_up() {
     if [ -e "$config_file" ]; then
         source $config_file
     else
-        mkdir -p ~/.config/memo
+        mkdir -p $config_folder
 
         cat > $config_file <<OEF
 memos_folder=$memos_folder_default
