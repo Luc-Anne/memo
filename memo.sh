@@ -44,24 +44,30 @@ memo_wrong_command() {
     exit 1
 }
 
-memo_source_config_file_or_set_up() {
-    if [ -e "$config_file" ]; then
-        source $config_file
-    else
-        mkdir -p $config_folder
-        mkdir -p $memos_folder_default
+memo_config_set_up_default() {
+    mkdir -p $config_folder
 
-        cat > $config_file <<OEF
+    cat > $config_file <<OEF
 memos_folder=$memos_folder_default
 memo_extension=txt
 viewer=cat
 editor=nano
 OEF
 
+    mkdir -p $memos_folder_default
+}
+
+memo_source_config_file_or_set_up() {
+    if [ -e "$config_file" ]; then
+        source $config_file
+    else
+        memo_config_set_up_default
+
         memo -c
 
         echo -e "\nHelp is shown here :"
         memo_help
+
         exit 0
     fi
 }
