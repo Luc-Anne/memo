@@ -4,7 +4,7 @@ version="2"
 
 config_folder=~/.config/memo
 config_file=$config_folder/memo.config
-memos_folder_default=$config_folder/memos_folder_default
+memos_folder_default=$config_folder/memos
 
 memo=""
 memo_file=""
