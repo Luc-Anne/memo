@@ -98,7 +98,7 @@ memo_view_memo_else_list() {
         $viewer "$memo_file"
     else
         memo_list_memos
-        echo -e "-> Memo $memo does not exist"
+        echo -e "-> Memo $memo does not exist. List is shown above."
     fi
 }
 
