@@ -49,6 +49,7 @@ memo_source_config_file_or_set_up() {
         source $config_file
     else
         mkdir -p $config_folder
+        mkdir -p $memos_folder_default
 
         cat > $config_file <<OEF
 memos_folder=$memos_folder_default
@@ -111,11 +112,16 @@ memo_config_show() {
 memo_config_edit() {
     echo -e "\nYou can modify (or not) each value :\n"
 
-    read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memos_folder@}) : " -e -i $memos_folder new_value
-    if [ "$new_value" != "" ]; then
+    while true
+        do
+        read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memos_folder@}) : " -e -i $memos_folder new_value
+        if [ ! -d "$new_value" ]; then
+            echo -e "It is not a folder : please choose a folder for memos."
+            continue;
+        fi
         sed -i "s#memos_folder=.*#memos_folder=$new_value#g" $config_file
-        mkdir -p $memos_folder
-    fi
+        break;
+    done
 
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memo_extension@}) : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
