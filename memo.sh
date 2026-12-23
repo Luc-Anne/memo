@@ -66,7 +66,10 @@ memo_config_edit() {
         sed -i "s#viewer=.*#viewer=$new_value#g" $config_file
     fi
 
-    echo -e "\n# The file extension used to find your memo : must match with extension used by your editor and viewer."
+    echo -e "\n# The file extension used to find your memo :"
+    echo -e "# - Must match with extension used by your editor and viewer."
+    echo -e "# - Must match with your existing memos."
+    echo -e "# - Can match with other apps of your choice than memo."
     echo -e "# By default : txt"
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memo_extension@}) : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
