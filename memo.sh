@@ -186,9 +186,9 @@ memo_config_init() {
 
     cat > $config_file <<OEF
 memos_folder=$memos_folder_default
-memo_extension=txt
-viewer=cat
 editor=nano
+viewer=cat
+memo_extension=txt
 OEF
 
     mkdir -p $memos_folder_default
