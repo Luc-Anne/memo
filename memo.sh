@@ -52,11 +52,11 @@ memo_config_edit() {
         break;
     done
 
-    echo -e "\n# The file extension used to find your memo : must match with extension used by your editor and viewer."
-    echo -e "# By default : txt"
-    read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memo_extension@}) : " -e -i $memo_extension new_value
+    echo -e "\n# App used to edit and save a memo."
+    echo -e "# By default : nano"
+    read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!editor@}) : " -e -i $editor new_value
     if [ "$new_value" != "" ]; then
-        sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $config_file
+        sed -i "s#editor=.*#editor=$new_value#g" $config_file
     fi
 
     echo -e "\n# App used to view a memo."
@@ -66,12 +66,13 @@ memo_config_edit() {
         sed -i "s#viewer=.*#viewer=$new_value#g" $config_file
     fi
 
-    echo -e "\n# App used to edit and save a memo."
-    echo -e "# By default : nano"
-    read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!editor@}) : " -e -i $editor new_value
+    echo -e "\n# The file extension used to find your memo : must match with extension used by your editor and viewer."
+    echo -e "# By default : txt"
+    read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memo_extension@}) : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
-        sed -i "s#editor=.*#editor=$new_value#g" $config_file
+        sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $config_file
     fi
+
     echo -e "\nMemo is successfully configured."
 }
 
