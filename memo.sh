@@ -130,6 +130,16 @@ memo_usecase_delete_memo() {
     rm -i "$memo_file"
 }
 
+## Usecases : group Secondary use cases
+
+memo_usecase_echo_path() {
+    if [ -f "$memo_file" ]; then
+        echo "$memo_file"
+    else
+        exit 1
+    fi
+}
+
 ## Usecases : group other
 memo_usecase_help() {
     cat <<EOF
@@ -138,6 +148,9 @@ Use cases :
     View a MEMO                         memo MEMO
     Create or edit a MEMO               memo [--edit | -e] MEMO
     Delete a MEMO                       memo [--delete | -d] MEMO
+
+Secondary use cases :
+    Echo path of a MEMO                 memo [--path | -p] MEMO
 
 Other :
     Show this help                      memo [--help | -h]
@@ -161,6 +174,7 @@ memo_usecase_config() {
 }
 
 ## Load configuration and autoconfiguration
+
 memo_config_init() {
     mkdir -p $config_folder
 
@@ -221,6 +235,12 @@ if [[ "$1" = "-"* ]]; then
             ;;
         "-h" | --help) memo_usecase_help;;
         "-l" | "--list") memo_usecase_list_memos;;
+        "-p" | "--path")
+            if [[ -z $2 ]]; then
+                memo_wrong_command
+            fi
+            memo_set_memo_and_memo_file $2
+            memo_usecase_echo_path;;
         *) memo_wrong_command;;
     esac
     exit 0
