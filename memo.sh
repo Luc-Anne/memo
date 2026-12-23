@@ -85,7 +85,7 @@ memo_usecase_list_memos() {
 }
 
 memo_usecase_view_memo_else_list() {
-    if [ -e "$memo_file" ]; then
+    if [ -f "$memo_file" ]; then
         $viewer "$memo_file"
     else
         memo_usecase_list_memos
