@@ -62,7 +62,7 @@ OEF
 }
 
 memo_source_config_file_or_set_up() {
-    if [ -e "$config_file" ]; then
+    if [ -f "$config_file" ]; then
         source $config_file
     else
         memo_config_set_up_default
