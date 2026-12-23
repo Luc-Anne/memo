@@ -1,6 +1,7 @@
 #!/bin/bash
 
 ## Constants
+
 version="2"
 
 config_folder=~/.config/memo
@@ -8,15 +9,18 @@ config_file=$config_folder/memo.config
 memos_folder_default=$config_folder/memos
 
 ## Variables
+
 memo=""
 memo_file=""
 
 ## Utils
+
 memo_convert_string_from_snakecase_to_capitalizecase() {
     echo $1 | sed 's/_/ /' | sed 's/./\U&/'
 }
 
 ## Functions
+
 memo_wrong_command() {
     echo -e "Wrong command ('memo -h' to show help)"
     exit 1
@@ -100,7 +104,8 @@ Memo is successfully configured.
 EOF
 }
 
-## Usecases : group usecases
+## Usecases : group Main use cases
+
 memo_usecase_list_memos() {
     for file in "$memos_folder/"*".$memo_extension";
     do
@@ -140,10 +145,11 @@ memo_usecase_echo_path() {
     fi
 }
 
-## Usecases : group other
+## Usecases : group Other
+
 memo_usecase_help() {
     cat <<EOF
-Use cases :
+Main use cases :
     List all memos                      memo | memo [--list | -l]
     View a MEMO                         memo MEMO
     Create or edit a MEMO               memo [--edit | -e] MEMO
@@ -209,6 +215,7 @@ EOF
 memo_load_config
 
 ## Routing, parse data and call usecase
+
 if [[ "$1" = "-"* ]]; then
     case "$1" in
         "--about") memo_usecase_about;;
