@@ -30,19 +30,17 @@ memo_set_memo_and_memo_file() {
 memo_config_show() {
     echo -e "Current configuration : \n"
     while IFS= read -r line; do
-        if [[ ${line:0:1} == "#" ]]; then
-            echo -e $line
-        else
-            local name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
-            local value=${line#*=}
-            echo -e "$name : $value"
-        fi
+        local name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
+        local value=${line#*=}
+        echo -e "$name : $value"
     done < $config_file
 }
 
 memo_config_edit() {
-    echo -e "\nYou can modify (or not) each value :\n"
+    echo -e "\nYou can modify (or not) each value :"
 
+    echo -e "\n# Folder where your memos will be stored. Each memo is a file."
+    echo -e "# By default : /home/freeroot/.config/memo/memos"
     while true
         do
         read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memos_folder@}) : " -e -i $memos_folder new_value
@@ -54,16 +52,22 @@ memo_config_edit() {
         break;
     done
 
+    echo -e "\n# The file extension used to find your memo : must match with extension used by your editor and viewer."
+    echo -e "# By default : txt"
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memo_extension@}) : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $config_file
     fi
 
+    echo -e "\n# App used to view a memo."
+    echo -e "# By default : cat"
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!viewer@}) : " -e -i $viewer new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#viewer=.*#viewer=$new_value#g" $config_file
     fi
 
+    echo -e "\n# App used to edit and save a memo."
+    echo -e "# By default : nano"
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!editor@}) : " -e -i $editor new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#editor=.*#editor=$new_value#g" $config_file
@@ -136,13 +140,9 @@ memo_config_init() {
     mkdir -p $config_folder
 
     cat > $config_file <<OEF
-# Where your memos are saved. Each memo is a file. (by default /home/freeroot/.config/memo/memos)
 memos_folder=$memos_folder_default
-# The file extension used to save memo and make it compatible with other apps than memo.
 memo_extension=txt
-# App to view a memo.
 viewer=cat
-# App to edit and save a memo.
 editor=nano
 OEF
 
