@@ -28,7 +28,10 @@ memo_set_memo_and_memo_file() {
 }
 
 memo_config_show() {
-    echo -e "Current configuration : \n"
+        cat <<EOF
+Current configuration :
+
+EOF
     while IFS= read -r line; do
         local name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
         local value=${line#*=}
@@ -37,46 +40,64 @@ memo_config_show() {
 }
 
 memo_config_edit() {
-    echo -e "\nYou can modify (or not) each value :"
+    cat <<EOF
 
-    echo -e "\n# Folder where your memos will be stored. Each memo is a file."
-    echo -e "# By default : /home/freeroot/.config/memo/memos"
+You can modify (or not) each value :
+EOF
+
+    cat <<OEF
+
+# Folder where your memos will be stored. Each memo is a file.
+# By default : /home/freeroot/.config/memo/memos
+OEF
     while true
         do
         read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memos_folder@}) : " -e -i $memos_folder new_value
         if [ ! -d "$new_value" ]; then
-            echo -e "It is not a folder : please choose a folder for memos."
+            echo -e "# It is not a folder : please choose a folder for memos."
             continue;
         fi
         sed -i "s#memos_folder=.*#memos_folder=$new_value#g" $config_file
         break;
     done
 
-    echo -e "\n# App used to edit and save a memo."
-    echo -e "# By default : nano"
+    cat <<OEF
+
+# App used to edit and save a memo.
+# By default : nano
+OEF
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!editor@}) : " -e -i $editor new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#editor=.*#editor=$new_value#g" $config_file
     fi
 
-    echo -e "\n# App used to view a memo."
-    echo -e "# By default : cat"
+    cat <<OEF
+
+# App used to view a memo.
+# By default : cat
+OEF
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!viewer@}) : " -e -i $viewer new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#viewer=.*#viewer=$new_value#g" $config_file
     fi
 
-    echo -e "\n# The file extension used to find your memo :"
-    echo -e "# - Must match with extension used by your editor and viewer."
-    echo -e "# - Must match with your existing memos."
-    echo -e "# - Can match with other apps of your choice than memo."
-    echo -e "# By default : txt"
+    cat <<OEF
+
+# The file extension used to find your memo :
+# - Must match with extension used by your editor and viewer.
+# - Must match with your existing memos.
+# - Can match with other apps of your choice than memo.
+# By default : txt
+OEF
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memo_extension@}) : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $config_file
     fi
 
-    echo -e "\nMemo is successfully configured."
+    cat <<EOF
+
+Memo is successfully configured.
+EOF
 }
 
 ## Usecases : group usecases
@@ -161,7 +182,10 @@ memo_load_config() {
 
         memo -c
 
-        echo -e "\nHelp is shown here :"
+        cat <<EOF
+
+Help is shown here :
+EOF
         memo_usecase_help
 
         exit 0
