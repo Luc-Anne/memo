@@ -2,7 +2,7 @@
 
 ## Constants
 
-version="2"
+version="4"
 
 config_folder=~/.config/memo
 config_file=$config_folder/memo.config
