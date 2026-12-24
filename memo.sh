@@ -44,6 +44,9 @@ EOF
 }
 
 memo_config_edit() {
+    local new_value
+    local choice
+
     cat <<EOF
 
 You can modify (or not) each value :
@@ -96,6 +99,21 @@ OEF
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memo_extension@}) : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $config_file
+    fi
+
+    local autocompletion_bash_source="source $config_folder/memo_bash_autocomplete_memo.sh"
+    cat <<OEF
+
+# Add Bash autocompletion ? Recommanded if you use Bash.
+# It sets the [TAB] key for memo by adding "$autocompletion_bash_source" in ~/.bashrc
+# By default : no
+OEF
+    read -p "Add Bash autocompletion ? [y/n] : " -e -i "no" choice
+    if [[ $choice == [yY]* ]]; then
+        grep -q -x -F "$autocompletion_bash_source" "$HOME/.bashrc"
+        if [ $? -ne 0 ]; then
+            echo $autocompletion_bash_source >> $HOME/.bashrc
+        fi
     fi
 
     cat <<EOF
