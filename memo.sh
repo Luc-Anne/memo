@@ -4,7 +4,7 @@
 
 version="4"
 
-config_folder=~/.config/memo
+config_folder=$HOME/.config/memo
 config_file=$config_folder/memo.config
 memos_folder_default=$config_folder/memos
 
@@ -105,7 +105,7 @@ OEF
     cat <<OEF
 
 # Add Bash autocompletion ? Recommanded if you use Bash.
-# It sets the [TAB] key for memo by adding "$autocompletion_bash_source" in ~/.bashrc
+# It sets the [TAB] key for memo by adding "$autocompletion_bash_source" in $HOME/.bashrc
 # By default : no
 OEF
     read -p "Add Bash autocompletion ? [y/n] : " -e -i "no" choice
