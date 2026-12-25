@@ -44,10 +44,10 @@ memo_config_show() {
 memo_config_edit_memos_folder() {
     local new_value
 
-    cat <<OEF
+    cat <<EOF
 # Folder where your memos will be stored. Each memo is a file.
 # By default : /home/freeroot/.config/memo/memos
-OEF
+EOF
     while true
         do
         read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memos_folder@}) : " -e -i $memos_folder new_value
@@ -63,10 +63,10 @@ OEF
 memo_config_edit_editor() {
     local new_value
 
-    cat <<OEF
+    cat <<EOF
 # App used to edit and save a memo.
 # By default : nano
-OEF
+EOF
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!editor@}) : " -e -i $editor new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#editor=.*#editor=$new_value#g" $MEMO_CONFIG_FILE
@@ -76,10 +76,10 @@ OEF
 memo_config_edit_viewer() {
     local new_value
 
-    cat <<OEF
+    cat <<EOF
 # App used to view a memo.
 # By default : cat
-OEF
+EOF
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!viewer@}) : " -e -i $viewer new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#viewer=.*#viewer=$new_value#g" $MEMO_CONFIG_FILE
@@ -89,13 +89,13 @@ OEF
 memo_config_edit_memo_extension() {
     local new_value
 
-    cat <<OEF
+    cat <<EOF
 # The file extension used to find your memo :
 # - Must match with extension used by your editor and viewer.
 # - Must match with your existing memos.
 # - Can match with other apps of your choice than memo.
 # By default : txt
-OEF
+EOF
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memo_extension@}) : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
         sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $MEMO_CONFIG_FILE
@@ -106,11 +106,11 @@ memo_config_edit_autocomplete_bash() {
     local choice
     local autocompletion_bash_source="source $MEMO_CONFIG_FOLDER/memo_bash_autocomplete_memo.sh"
 
-    cat <<OEF
+    cat <<EOF
 # Add Bash autocompletion ? Recommanded if you use Bash.
 # It sets the [TAB] key for memo by adding "$autocompletion_bash_source" in $HOME/.bashrc
 # By default : no
-OEF
+EOF
     read -p "Add Bash autocompletion ? [y/n] : " -e -i "no" choice
     if [[ $choice == [yY]* ]]; then
         grep -q -x -F "$autocompletion_bash_source" "$HOME/.bashrc"
@@ -219,12 +219,12 @@ memo_usecase_config() {
 memo_config_init() {
     mkdir -p $MEMO_CONFIG_FOLDER
 
-    cat > $MEMO_CONFIG_FILE <<OEF
+    cat > $MEMO_CONFIG_FILE <<EOF
 memos_folder=$MEMO_MEMOS_FOLDER_DEFAULT
 editor=nano
 viewer=cat
 memo_extension=txt
-OEF
+EOF
 
     mkdir -p $MEMO_MEMOS_FOLDER_DEFAULT
 }
