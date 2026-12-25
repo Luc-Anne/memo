@@ -163,8 +163,10 @@ memo_usecase_list_memos() {
         if [[ "$file" == "$memos_folder/*.$memo_extension" ]]; then
             memo_no_data_command_list_memos_empty
         fi
-        file=$(basename -s .$memo_extension "$file")
-        echo -e $file
+        if [ -f "$file" ]; then
+            file=$(basename -s .$memo_extension "$file")
+            echo -e $file
+        fi
     done
 }
 
