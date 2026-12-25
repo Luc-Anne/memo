@@ -235,6 +235,18 @@ memo_usecase_config() {
     memo_config_edit
 }
 
+## Usecases : group Hidden
+
+memo_usecase_list_memos_autocompletion() {
+    for file in "$memos_folder/"*".$memo_extension";
+    do
+        if [ -f "$file" ]; then
+            file=$(basename -s .$memo_extension "$file")
+            echo -e $file
+        fi
+    done
+}
+
 ## Load configuration and autoconfiguration
 
 memo_config_init() {
@@ -296,6 +308,7 @@ if [[ "$1" = "-"* ]]; then
             ;;
         "-h" | --help) memo_usecase_help;;
         "-l" | "--list") memo_usecase_list_memos;;
+        "--list--autocompletion") memo_usecase_list_memos_autocompletion;;
         "-p" | "--path")
             if [[ -z $2 ]]; then
                 memo_wrong_command

@@ -5,7 +5,7 @@ memo_bash_autocomplete_memo() {
     if [[ ${current_word:0:1} == "-" ]]; then
         COMPREPLY=($(compgen -W "--about --configure --delete --edit --help --list --path" -- "$current_word"))
     else
-        COMPREPLY=($(compgen -W "$(memo --list)" -- "$current_word"))
+        COMPREPLY=($(compgen -W "$(memo --list--autocompletion)" -- "$current_word"))
     fi
 }
 
