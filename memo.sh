@@ -50,11 +50,14 @@ memo_set_memo_and_memo_file() {
 }
 
 memo_config_show() {
+    local name
+    local value
+
     echo "Current configuration :"
     echo ""
     while IFS= read -r line; do
-        local name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
-        local value=${line#*=}
+        name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
+        value=${line#*=}
         echo -e "$name : $value"
     done < $MEMO_CONFIG_FILE
 }
@@ -158,6 +161,8 @@ memo_config_edit() {
 ## Usecases : group Main use cases
 
 memo_usecase_list_memos() {
+    local file
+
     for file in "$memos_folder/"*".$memo_extension";
     do
         if [[ "$file" == "$memos_folder/*.$memo_extension" ]]; then
@@ -238,6 +243,8 @@ memo_usecase_config() {
 ## Usecases : group Hidden
 
 memo_usecase_list_memos_autocompletion() {
+    local file
+
     for file in "$memos_folder/"*".$memo_extension";
     do
         if [ -f "$file" ]; then
