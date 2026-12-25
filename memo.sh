@@ -29,7 +29,7 @@ memo_is_line_exists_in_file() {
 ## Functions
 
 memo_wrong_command() {
-    echo -e "Wrong command ('memo -h' to show help)"
+    echo "Wrong command ('memo -h' to show help)"
     exit 1
 }
 
@@ -40,7 +40,7 @@ memo_no_data_command_list_memos_empty() {
 
 memo_fail_command_memo_not_exist() {
     memo_usecase_list_memos
-    echo -e "Failed command : Memo $memo does not exist. List of memos is shown above ('memo -h' to show help)"
+    echo "Failed command : Memo $memo does not exist. List of memos is shown above ('memo -h' to show help)"
     exit 1
 }
 
@@ -58,7 +58,7 @@ memo_config_show() {
     while IFS= read -r line; do
         name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
         value=${line#*=}
-        echo -e "$name : $value"
+        echo "$name : $value"
     done < $MEMO_CONFIG_FILE
 }
 
@@ -73,7 +73,7 @@ EOF
         do
         read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memos_folder@}) : " -e -i $memos_folder new_value
         if [ ! -d "$new_value" ]; then
-            echo -e "# It is not a folder : please choose a folder for memos."
+            echo "# It is not a folder : please choose a folder for memos."
             continue;
         fi
         sed -i "s#memos_folder=.*#memos_folder=$new_value#g" $MEMO_CONFIG_FILE
@@ -170,7 +170,7 @@ memo_usecase_list_memos() {
         fi
         if [ -f "$file" ]; then
             file=$(basename -s .$memo_extension "$file")
-            echo -e $file
+            echo $file
         fi
     done
 }
@@ -249,7 +249,7 @@ memo_usecase_list_memos_autocompletion() {
     do
         if [ -f "$file" ]; then
             file=$(basename -s .$memo_extension "$file")
-            echo -e $file
+            echo $file
         fi
     done
 }
