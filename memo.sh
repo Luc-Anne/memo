@@ -2,7 +2,7 @@
 
 ## Constants
 
-MEMO_VERSION="5"
+MEMO_VERSION="6"
 
 MEMO_CONFIG_FOLDER=$HOME/.config/memo
 MEMO_CONFIG_FILE=$MEMO_CONFIG_FOLDER/memo.config
