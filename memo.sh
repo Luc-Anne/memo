@@ -177,7 +177,11 @@ memo_usecase_edit_memo() {
 }
 
 memo_usecase_delete_memo() {
-    rm -i "$memo_file"
+    if [ -f "$memo_file" ]; then
+        rm -i "$memo_file"
+    else
+        memo_fail_command_memo_not_exist
+    fi
 }
 
 ## Usecases : group Secondary use cases
@@ -186,7 +190,7 @@ memo_usecase_echo_path() {
     if [ -f "$memo_file" ]; then
         echo "$memo_file"
     else
-        exit 1
+        memo_fail_command_memo_not_exist
     fi
 }
 
