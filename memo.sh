@@ -137,12 +137,11 @@ EOF
     echo ""
     memo_config_edit_memo_extension
     echo ""
+    echo "Additionnal configuration :"
+    echo ""
     memo_config_edit_autocomplete_bash
-
-    cat <<EOF
-
-Memo is successfully configured.
-EOF
+    echo ""
+    echo "Memo is successfully configured."
 }
 
 ## Usecases : group Main use cases
