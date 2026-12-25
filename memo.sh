@@ -32,10 +32,8 @@ memo_set_memo_and_memo_file() {
 }
 
 memo_config_show() {
-        cat <<EOF
-Current configuration :
-
-EOF
+    echo "Current configuration :"
+    echo ""
     while IFS= read -r line; do
         local name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
         local value=${line#*=}
@@ -123,11 +121,7 @@ OEF
 }
 
 memo_config_edit() {
-    cat <<EOF
-
-You can modify (or not) each value :
-EOF
-
+    echo "You can modify (or not) each value :"
     echo ""
     memo_config_edit_memos_folder
     echo ""
@@ -216,6 +210,7 @@ EOF
 
 memo_usecase_config() {
     memo_config_show
+    echo ""
     memo_config_edit
 }
 
@@ -242,10 +237,8 @@ memo_load_config() {
 
         memo -c
 
-        cat <<EOF
-
-Help is shown here :
-EOF
+        echo ""
+        echo "Help is shown here :"
         memo_usecase_help
 
         exit 0
