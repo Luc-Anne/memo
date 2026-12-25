@@ -77,7 +77,7 @@ memo_config_show() {
     local name
     local value
 
-    echo "Current configuration :"
+    echo "Current configuration of memo :"
     echo ""
     while IFS= read -r line; do
         name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
