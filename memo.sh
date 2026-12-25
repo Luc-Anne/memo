@@ -19,6 +19,13 @@ memo_convert_string_from_snakecase_to_capitalizecase() {
     echo $1 | sed 's/_/ /' | sed 's/./\U&/'
 }
 
+memo_is_line_exists_in_file() {
+    local string=$1
+    local file=$2
+
+    return $(grep -q -x -F "$string" "$file")
+}
+
 ## Functions
 
 memo_wrong_command() {
@@ -113,8 +120,7 @@ memo_config_edit_autocomplete_bash() {
 EOF
     read -p "Add Bash autocompletion ? [y/n] : " -e -i "no" choice
     if [[ $choice == [yY]* ]]; then
-        grep -q -x -F "$autocompletion_bash_source" "$HOME/.bashrc"
-        if [ $? -ne 0 ]; then
+        if ! memo_is_line_exists_in_file "$autocompletion_bash_source" "$HOME/.bashrc"; then
             echo $autocompletion_bash_source >> $HOME/.bashrc
         fi
     fi
