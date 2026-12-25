@@ -2,11 +2,11 @@
 
 ## Constants
 
-version="4"
+MEMO_VERSION="4"
 
-config_folder=$HOME/.config/memo
-config_file=$config_folder/memo.config
-memos_folder_default=$config_folder/memos
+MEMO_CONFIG_FOLDER=$HOME/.config/memo
+MEMO_CONFIG_FILE=$MEMO_CONFIG_FOLDER/memo.config
+MEMO_MEMOS_FOLDER_DEFAULT=$MEMO_CONFIG_FOLDER/memos
 
 ## Variables
 
@@ -40,7 +40,7 @@ EOF
         local name=$(memo_convert_string_from_snakecase_to_capitalizecase ${line%%=*})
         local value=${line#*=}
         echo -e "$name : $value"
-    done < $config_file
+    done < $MEMO_CONFIG_FILE
 }
 
 memo_config_edit() {
@@ -64,7 +64,7 @@ OEF
             echo -e "# It is not a folder : please choose a folder for memos."
             continue;
         fi
-        sed -i "s#memos_folder=.*#memos_folder=$new_value#g" $config_file
+        sed -i "s#memos_folder=.*#memos_folder=$new_value#g" $MEMO_CONFIG_FILE
         break;
     done
 
@@ -75,7 +75,7 @@ OEF
 OEF
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!editor@}) : " -e -i $editor new_value
     if [ "$new_value" != "" ]; then
-        sed -i "s#editor=.*#editor=$new_value#g" $config_file
+        sed -i "s#editor=.*#editor=$new_value#g" $MEMO_CONFIG_FILE
     fi
 
     cat <<OEF
@@ -85,7 +85,7 @@ OEF
 OEF
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!viewer@}) : " -e -i $viewer new_value
     if [ "$new_value" != "" ]; then
-        sed -i "s#viewer=.*#viewer=$new_value#g" $config_file
+        sed -i "s#viewer=.*#viewer=$new_value#g" $MEMO_CONFIG_FILE
     fi
 
     cat <<OEF
@@ -98,10 +98,10 @@ OEF
 OEF
     read -p "$(memo_convert_string_from_snakecase_to_capitalizecase ${!memo_extension@}) : " -e -i $memo_extension new_value
     if [ "$new_value" != "" ]; then
-        sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $config_file
+        sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $MEMO_CONFIG_FILE
     fi
 
-    local autocompletion_bash_source="source $config_folder/memo_bash_autocomplete_memo.sh"
+    local autocompletion_bash_source="source $MEMO_CONFIG_FOLDER/memo_bash_autocomplete_memo.sh"
     cat <<OEF
 
 # Add Bash autocompletion ? Recommanded if you use Bash.
@@ -186,9 +186,9 @@ EOF
 memo_usecase_about() {
     cat <<EOF
 Name : Memo
-Version : $version
+Version : $MEMO_VERSION
 Description : Manage quick memos in console
-Config file location : $config_file
+Config file location : $MEMO_CONFIG_FILE
 EOF
 }
 
@@ -200,21 +200,21 @@ memo_usecase_config() {
 ## Load configuration and autoconfiguration
 
 memo_config_init() {
-    mkdir -p $config_folder
+    mkdir -p $MEMO_CONFIG_FOLDER
 
-    cat > $config_file <<OEF
-memos_folder=$memos_folder_default
+    cat > $MEMO_CONFIG_FILE <<OEF
+memos_folder=$MEMO_MEMOS_FOLDER_DEFAULT
 editor=nano
 viewer=cat
 memo_extension=txt
 OEF
 
-    mkdir -p $memos_folder_default
+    mkdir -p $MEMO_MEMOS_FOLDER_DEFAULT
 }
 
 memo_load_config() {
-    if [ -f "$config_file" ]; then
-        source $config_file
+    if [ -f "$MEMO_CONFIG_FILE" ]; then
+        source $MEMO_CONFIG_FILE
     else
         memo_config_init
 
