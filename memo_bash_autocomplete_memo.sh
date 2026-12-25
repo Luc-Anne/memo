@@ -15,4 +15,4 @@ memo_bash_autocomplete_memo() {
     fi
 }
 
-complete -F memo_bash_autocomplete_memo memo
+complete -o nosort -F memo_bash_autocomplete_memo memo
