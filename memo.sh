@@ -49,7 +49,19 @@ memo_set_memo_and_memo_file() {
     memo_file="$memos_folder/$memo.$memo_extension"
 }
 
-memo_list_memos() {
+memo_list_memos_is_empty() {
+    local file
+
+    for file in "$memos_folder/"*".$memo_extension";
+    do
+        if [ -f "$file" ]; then
+            return 1
+        fi
+    done
+    return 0
+}
+
+memo_list_memos_echo() {
     local file
 
     for file in "$memos_folder/"*".$memo_extension";
@@ -173,15 +185,10 @@ memo_config_edit() {
 ## Usecases : group Main use cases
 
 memo_usecase_list_memos() {
-    local file
-
-    for file in "$memos_folder/"*".$memo_extension";
-    do
-        if [[ "$file" == "$memos_folder/*.$memo_extension" ]]; then
-            memo_no_data_command_list_memos_empty
-        fi
-    done
-    memo_list_memos
+    if [[ $(memo_list_memos_is_empty) ]]; then
+        memo_no_data_command_list_memos_empty
+    fi
+    memo_list_memos_echo
 }
 
 memo_usecase_view_memo_else_list() {
@@ -252,7 +259,7 @@ memo_usecase_config() {
 ## Usecases : group Hidden
 
 memo_usecase_list_memos_autocompletion() {
-    memo_list_memos
+    memo_list_memos_echo
 }
 
 ## Load configuration and autoconfiguration
