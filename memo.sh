@@ -43,17 +43,10 @@ EOF
     done < $MEMO_CONFIG_FILE
 }
 
-memo_config_edit() {
+memo_config_edit_memos_folder() {
     local new_value
-    local choice
-
-    cat <<EOF
-
-You can modify (or not) each value :
-EOF
 
     cat <<OEF
-
 # Folder where your memos will be stored. Each memo is a file.
 # By default : /home/freeroot/.config/memo/memos
 OEF
@@ -67,9 +60,12 @@ OEF
         sed -i "s#memos_folder=.*#memos_folder=$new_value#g" $MEMO_CONFIG_FILE
         break;
     done
+}
+
+memo_config_edit_editor() {
+    local new_value
 
     cat <<OEF
-
 # App used to edit and save a memo.
 # By default : nano
 OEF
@@ -77,9 +73,12 @@ OEF
     if [ "$new_value" != "" ]; then
         sed -i "s#editor=.*#editor=$new_value#g" $MEMO_CONFIG_FILE
     fi
+}
+
+memo_config_edit_viewer() {
+    local new_value
 
     cat <<OEF
-
 # App used to view a memo.
 # By default : cat
 OEF
@@ -87,9 +86,12 @@ OEF
     if [ "$new_value" != "" ]; then
         sed -i "s#viewer=.*#viewer=$new_value#g" $MEMO_CONFIG_FILE
     fi
+}
+
+memo_config_edit_memo_extension() {
+    local new_value
 
     cat <<OEF
-
 # The file extension used to find your memo :
 # - Must match with extension used by your editor and viewer.
 # - Must match with your existing memos.
@@ -100,10 +102,13 @@ OEF
     if [ "$new_value" != "" ]; then
         sed -i "s#memo_extension=.*#memo_extension=$new_value#g" $MEMO_CONFIG_FILE
     fi
+}
 
+memo_config_edit_autocomplete_bash() {
+    local choice
     local autocompletion_bash_source="source $MEMO_CONFIG_FOLDER/memo_bash_autocomplete_memo.sh"
-    cat <<OEF
 
+    cat <<OEF
 # Add Bash autocompletion ? Recommanded if you use Bash.
 # It sets the [TAB] key for memo by adding "$autocompletion_bash_source" in $HOME/.bashrc
 # By default : no
@@ -115,6 +120,24 @@ OEF
             echo $autocompletion_bash_source >> $HOME/.bashrc
         fi
     fi
+}
+
+memo_config_edit() {
+    cat <<EOF
+
+You can modify (or not) each value :
+EOF
+
+    echo ""
+    memo_config_edit_memos_folder
+    echo ""
+    memo_config_edit_editor
+    echo ""
+    memo_config_edit_viewer
+    echo ""
+    memo_config_edit_memo_extension
+    echo ""
+    memo_config_edit_autocomplete_bash
 
     cat <<EOF
 
