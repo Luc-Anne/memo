@@ -33,6 +33,12 @@ memo_wrong_command() {
     exit 1
 }
 
+memo_fail_command_memo_not_exist() {
+    memo_usecase_list_memos
+    echo -e "Failed command : Memo $memo does not exist. List of memos is shown above ('memo -h' to show help)"
+    exit 1
+}
+
 memo_set_memo_and_memo_file() {
     memo=$1
     memo_file="$memos_folder/$memo.$memo_extension"
@@ -162,8 +168,7 @@ memo_usecase_view_memo_else_list() {
     if [ -f "$memo_file" ]; then
         $viewer "$memo_file"
     else
-        memo_usecase_list_memos
-        echo -e "-> Memo $memo does not exist. List is shown above."
+        memo_fail_command_memo_not_exist
     fi
 }
 
