@@ -49,6 +49,18 @@ memo_set_memo_and_memo_file() {
     memo_file="$memos_folder/$memo.$memo_extension"
 }
 
+memo_list_memos() {
+    local file
+
+    for file in "$memos_folder/"*".$memo_extension";
+    do
+        if [ -f "$file" ]; then
+            file=$(basename -s .$memo_extension "$file")
+            echo $file
+        fi
+    done
+}
+
 memo_config_show() {
     local name
     local value
@@ -168,11 +180,8 @@ memo_usecase_list_memos() {
         if [[ "$file" == "$memos_folder/*.$memo_extension" ]]; then
             memo_no_data_command_list_memos_empty
         fi
-        if [ -f "$file" ]; then
-            file=$(basename -s .$memo_extension "$file")
-            echo $file
-        fi
     done
+    memo_list_memos
 }
 
 memo_usecase_view_memo_else_list() {
@@ -243,15 +252,7 @@ memo_usecase_config() {
 ## Usecases : group Hidden
 
 memo_usecase_list_memos_autocompletion() {
-    local file
-
-    for file in "$memos_folder/"*".$memo_extension";
-    do
-        if [ -f "$file" ]; then
-            file=$(basename -s .$memo_extension "$file")
-            echo $file
-        fi
-    done
+    memo_list_memos
 }
 
 ## Load configuration and autoconfiguration
