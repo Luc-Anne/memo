@@ -33,6 +33,11 @@ memo_wrong_command() {
     exit 1
 }
 
+memo_no_data_command_list_memos_empty() {
+    echo "There is no memo ('memo -e MEMO' to create one or 'memo -h' to show help)"
+    exit 0
+}
+
 memo_fail_command_memo_not_exist() {
     memo_usecase_list_memos
     echo -e "Failed command : Memo $memo does not exist. List of memos is shown above ('memo -h' to show help)"
@@ -156,8 +161,7 @@ memo_usecase_list_memos() {
     for file in "$memos_folder/"*".$memo_extension";
     do
         if [[ "$file" == "$memos_folder/*.$memo_extension" ]]; then
-            echo -e "There is no memo ('memo -e MEMO' to create one)"
-            break
+            memo_no_data_command_list_memos_empty
         fi
         file=$(basename -s .$memo_extension "$file")
         echo -e $file
